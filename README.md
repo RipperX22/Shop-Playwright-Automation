@@ -1,128 +1,123 @@
-🛒 Shop - 웹 UI 자동화 테스트 프로젝트
-1. 프로젝트 소개
+Shop - Playwright E-commerce Test Automation
 
-Python, Pytest, Playwright를 활용한 웹 UI 자동화 테스트 프로젝트입니다.
+온라인 쇼핑몰 웹 애플리케이션을 대상으로 한 Python 기반 웹 UI 자동화 테스트 프로젝트입니다.
 
-쇼핑몰 웹사이트의 주요 기능인 로그인, 상품 목록 조회, 장바구니 관리, 상품 정렬 기능을 자동화하여 검증합니다.
+Playwright와 Pytest를 활용하여 쇼핑몰의 주요 기능을 자동으로 검증하고, GitHub Actions를 통해 CI 환경에서 테스트를 자동 실행하도록 구성했습니다.
 
-본 프로젝트는 테스트 자동화 역량 향상과 Page Object Model(POM) 패턴 적용을 목적으로 진행했습니다.
+프로젝트 소개
+프로젝트명: Shop Playwright Automation
+목적: 쇼핑몰 주요 기능의 자동화 테스트 및 회귀 테스트 환경 구축
+언어: Python 3.13
+테스트 프레임워크: Pytest
+브라우저 자동화: Playwright
+CI: GitHub Actions
+기술 스택
+기술	용도
+Python	테스트 코드 작성
+Playwright	웹 브라우저 자동화
+Pytest	테스트 실행 및 관리
+pytest-html	HTML 테스트 리포트
+Git / GitHub	버전 관리 및 코드 저장
+GitHub Actions	CI 자동 테스트
+주요 테스트 기능
 
-2. 기술 스택
-Language: Python 3.13
-Automation Tool: Playwright
-Test Framework: Pytest
-Browser: Chromium
-Report: Pytest-HTML
-Version Control: Git, GitHub
-3. 프로젝트 구조
+총 10개의 테스트 케이스를 구성했습니다.
+
+Inventory Tests
+상품 목록 표시 확인
+상품 가격 확인
+장바구니 상품 추가
+장바구니 상품 삭제
+상품명 오름차순 정렬
+가격 오름차순 정렬
+Login Tests
+로그인 페이지 표시 확인
+정상 로그인 검증
+잘못된 로그인 정보 검증
+Screenshot Test
+테스트 실패 시 스크린샷 저장 기능 검증
+프로젝트 구조
 text
 Shop/
+│
+├── .github/
+│   └── workflows/
+│       └── pytest.yml
+│
 ├── pages/
-│   ├── login_page.py
-│   ├── inventory_page.py
-│   └── cart_page.py
 ├── tests/
-│   ├── test_login.py
 │   ├── test_inventory.py
+│   ├── test_login.py
 │   └── test_screenshot_capture.py
+│
 ├── test_data/
-│   └── users.py
 ├── utils/
-│   └── config.py
 ├── conftest.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 
-4. 테스트 수행 항목
-4-1. 로그인 테스트 (3개)
-로그인 페이지 정상 표시 확인
-올바른 계정 정보로 로그인 성공 확인
-잘못된 계정 정보 입력 시 로그인 실패 확인
-4-2. 상품 및 장바구니 테스트 (6개)
-상품 목록 정상 표시 확인
-상품 가격 확인
-상품 장바구니 추가 확인
-장바구니 상품 삭제 확인
-상품명 오름차순 정렬 확인
-상품 가격 오름차순 정렬 확인
-4-3. 스크린샷 테스트 (1개)
-테스트 실패 시 스크린샷 저장 기능 확인
-5. 프로젝트 실행 방법
-5-1. 저장소 복제
+테스트 실행 방법
+1. 저장소 복제
 bash
 git clone https://github.com/RipperX22/Shop-Playwright-Automation.git
-
-5-2. 프로젝트 폴더 이동
-bash
 cd Shop-Playwright-Automation
 
-5-3. 가상환경 생성
+2. 가상환경 생성 및 활성화
 bash
 python -m venv .venv
 
-5-4. 가상환경 활성화 (Windows)
+
+Windows:
+
 powershell
 .venv\Scripts\Activate.ps1
 
-5-5. 라이브러리 설치
+3. 라이브러리 설치
 bash
 pip install -r requirements.txt
 
-5-6. Chromium 브라우저 설치
+4. Playwright 브라우저 설치
 bash
-playwright install chromium
+python -m playwright install chromium
 
-6. 테스트 실행 방법
-
-전체 테스트 실행:
-
+5. 테스트 실행
 bash
 pytest -v
 
+GitHub Actions CI
 
-로그인 테스트 실행:
+GitHub Actions를 활용하여 자동 테스트 환경을 구축했습니다.
 
-bash
-pytest tests/test_login.py -v
+다음 이벤트에서 자동으로 테스트가 실행됩니다.
 
+main 브랜치에 코드 Push
+main 브랜치를 대상으로 Pull Request 생성
 
-상품 테스트 실행:
+CI 실행 과정:
 
-bash
-pytest tests/test_inventory.py -v
+GitHub 저장소 코드 체크아웃
+Python 환경 설정
+테스트 라이브러리 설치
+Chromium 브라우저 설치
+Pytest 자동 실행
+HTML 테스트 리포트 업로드
+실패 스크린샷 아티팩트 업로드
+테스트 결과
+총 테스트 케이스: 10개
+로컬 테스트: 9개 통과, 1개 의도적 실패 테스트
+GitHub Actions: 워크플로 성공 확인
 
+※ 스크린샷 테스트는 실패 시 캡처 기능을 검증하기 위해 잘못된 페이지 제목을 기대하도록 작성한 테스트입니다.
 
-HTML 테스트 보고서 생성:
-
-bash
-pytest -v --html=reports/report.html --self-contained-html
-
-7. 테스트 결과
-테스트 구분	결과
-로그인 테스트	3개 통과
-상품 및 장바구니 테스트	6개 통과
-전체 기능 테스트	9개 통과
-스크린샷 테스트	의도적 실패 1개
-
-전체 테스트 실행 결과:
-
-Passed: 9
-Failed: 1
-
-※ 스크린샷 테스트는 실패 화면 저장 기능을 검증하기 위해 잘못된 페이지 제목을 의도적으로 설정한 테스트입니다.
-
-8. 주요 학습 내용
-Python 기반 테스트 자동화
-Pytest를 활용한 테스트 케이스 작성
-Playwright를 활용한 브라우저 자동화
-Page Object Model(POM) 패턴 적용
-웹 요소 탐색 및 검증
-Assertion을 활용한 테스트 결과 검증
-테스트 실패 시 스크린샷 자동 저장
+프로젝트를 통해 학습한 내용
+Python 기반 웹 UI 자동화 테스트 작성
+Playwright를 활용한 브라우저 제어
+Pytest Fixture 및 테스트 구조 이해
+페이지 객체 모델(POM) 기반 코드 구성
+테스트 실패 시 스크린샷 수집
 Git 및 GitHub를 활용한 버전 관리
-9. GitHub
-
-프로젝트 저장소:
+GitHub Actions를 이용한 CI 자동화
+Repository
 
 https://github.com/RipperX22/Shop-Playwright-Automation
